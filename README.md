@@ -1,6 +1,6 @@
 # Capstone MSIT5910 SQL Backup Recovery
 
-# Designing and Testing an Automated Database Backup and Recovery System with Microsoft SQL Server
+ Designing and Testing an Automated Database Backup and Recovery System with Microsoft SQL Server
 
 ## Project Information
 
