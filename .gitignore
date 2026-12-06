@@ -28,3 +28,16 @@ obj/
 # Backup files
 *.bak
 *.log
+
+
+*.trn
+*.mdf
+*.ldf
+*.ndf
+*.pvk
+*.cer
+*.pfx
+*.key
+*.env
+*.log
+secrets/
