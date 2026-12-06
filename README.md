@@ -1,4 +1,4 @@
-# SQL-Server-Backup-Recovery
+# MSIT5910-SQL-Backup-Recovery
 Capstone - MSIT 5910
 
 # Designing and Testing an Automated Database Backup and Recovery System with Microsoft SQL Server
