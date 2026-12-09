@@ -1,1 +1,5 @@
+USE master;
+GO
 
+CREATE DATABASE CapstoneDB;
+GO
