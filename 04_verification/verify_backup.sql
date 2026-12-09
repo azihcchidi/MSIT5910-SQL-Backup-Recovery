@@ -1,1 +1,4 @@
-
+RESTORE VERIFYONLY
+FROM DISK = 'C:\SQLBackups\CapstoneDB_Full.bak'
+WITH CHECKSUM;
+GO
