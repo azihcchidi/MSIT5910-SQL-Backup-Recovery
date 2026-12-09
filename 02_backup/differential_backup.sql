@@ -1,1 +1,9 @@
-
+BACKUP DATABASE CapstoneDB
+TO DISK = 'C:\SQLBackups\CapstoneDB_Diff.bak'
+WITH
+    DIFFERENTIAL,
+    INIT,
+    CHECKSUM,
+    COMPRESSION,
+    STATS = 10;
+GO
