@@ -13,7 +13,11 @@ GO
 SELECT * FROM Customers;
 GO
 
---Inserting more records
+--Inserting more records into the Customers table
+
+USE CapstoneDB;
+GO
+  
 INSERT INTO Customers (FullName, Email, City)
 VALUES
 ('Johny Cox', 'jonc@example.com', 'Waco'),
