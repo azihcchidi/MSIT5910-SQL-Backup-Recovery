@@ -12,3 +12,13 @@ GO
 
 SELECT * FROM Customers;
 GO
+
+--Inserting more records
+INSERT INTO Customers (FullName, Email, City)
+VALUES
+('Johny Cox', 'jonc@example.com', 'Waco'),
+('MaryJane Anderson', 'maryA@example.com', 'Austin'),
+('Dave Brau', 'davidB@example.com', 'Wichita'),
+('Sarah Smith', 'sarahS@example.com', 'Admore'),
+('David Miller', 'DavidM@example.com', 'Clovis');
+GO
