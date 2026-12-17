@@ -1,1 +1,85 @@
+--Create the tSQLt logging unit test
+
+USE CapstoneDB;
+GO
+
+CREATE OR ALTER PROCEDURE
+    BackupRecoveryTests.[test Failed Backup Logging]
+AS
+BEGIN
+    -- Arrange: isolate the logging table
+    EXEC tSQLt.FakeTable
+        @TableName = 'dbo.BackupActivityLog',
+        @Identity = 1;
+
+    -- Act: simulate a failed backup operation
+    EXEC dbo.LogBackupActivity
+        @DatabaseName = 'CapstoneDB',
+        @BackupType = 'FULL',
+        @BackupStatus = 'FAILED',
+        @ErrorMessage =
+            'Simulated backup failure: Access denied.';
+
+    -- Declare variables for the actual results
+    DECLARE @ActualStatus VARCHAR(20);
+    DECLARE @ActualError NVARCHAR(500);
+    DECLARE @ActualDatabase SYSNAME;
+    DECLARE @ActualBackupType VARCHAR(20);
+    DECLARE @ActualCount INT;
+    DECLARE @ActualLogDate DATETIME2;
+
+    -- Retrieve the recorded information
+    SELECT
+        @ActualStatus = BackupStatus,
+        @ActualError = ErrorMessage,
+        @ActualDatabase = DatabaseName,
+        @ActualBackupType = BackupType,
+        @ActualLogDate = LogDate
+    FROM dbo.BackupActivityLog;
+
+    SELECT @ActualCount = COUNT(*)
+    FROM dbo.BackupActivityLog;
+
+    -- Assert: verify the failure status
+    EXEC tSQLt.AssertEqualsString
+        @Expected = 'FAILED',
+        @Actual = @ActualStatus;
+
+    -- Verify the error message
+    EXEC tSQLt.AssertEqualsString
+        @Expected =
+            'Simulated backup failure: Access denied.',
+        @Actual = @ActualError;
+
+    -- Verify the database name
+    EXEC tSQLt.AssertEqualsString
+        @Expected = 'CapstoneDB',
+        @Actual = @ActualDatabase;
+
+    -- Verify the backup type
+    EXEC tSQLt.AssertEqualsString
+        @Expected = 'FULL',
+        @Actual = @ActualBackupType;
+
+    -- Verify that exactly one record was created
+    EXEC tSQLt.AssertEquals
+        @Expected = 1,
+        @Actual = @ActualCount;
+
+    -- Verify that a timestamp was recorded
+    IF @ActualLogDate IS NULL
+    BEGIN
+        EXEC tSQLt.Fail
+            'The backup log timestamp is missing.';
+    END;
+END;
+GO
+
+--Execute the logging unit test
+USE CapstoneDB;
+GO
+
+EXEC tSQLt.Run
+    'BackupRecoveryTests.test Failed Backup Logging';
+GO
 
