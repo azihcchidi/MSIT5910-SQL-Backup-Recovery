@@ -1,1 +1,91 @@
+--Create the tSQLt recovery sequence test
+
+USE CapstoneDB;
+GO
+
+CREATE OR ALTER PROCEDURE
+    BackupRecoveryTests.[test Recovery Sequence]
+AS
+BEGIN
+    -- Arrange: isolate the metadata table
+    EXEC tSQLt.FakeTable
+        @TableName = 'dbo.BackupMetadata';
+
+    -- Insert controlled synthetic test data
+    INSERT INTO dbo.BackupMetadata
+    VALUES
+    (1, 'CapstoneDB', 'FULL',
+     '2026-12-14T00:00:00', NULL,
+     'OldFull.bak'),
+
+    (2, 'CapstoneDB', 'FULL',
+     '2026-12-15T00:00:00', NULL,
+     'FullBackup.bak'),
+
+    (3, 'CapstoneDB', 'DIFFERENTIAL',
+     '2026-12-15T04:00:00', 2,
+     'OldDifferential.bak'),
+
+    (4, 'CapstoneDB', 'DIFFERENTIAL',
+     '2026-12-15T06:00:00', 2,
+     'DifferentialBackup.bak'),
+
+    (5, 'CapstoneDB', 'LOG',
+     '2026-12-15T07:00:00', 2,
+     'LogBackup1.trn'),
+
+    (6, 'CapstoneDB', 'LOG',
+     '2026-12-15T08:00:00', 2,
+     'LogBackup2.trn'),
+
+    (7, 'OtherDB', 'FULL',
+     '2026-12-15T05:00:00', NULL,
+     'OtherDatabase.bak');
+
+    -- Create the expected results table
+    CREATE TABLE #Expected
+    (
+        SequenceNumber INT,
+        BackupID INT,
+        BackupType VARCHAR(20),
+        BackupFile VARCHAR(255)
+    );
+
+    INSERT INTO #Expected
+    VALUES
+    (1, 2, 'FULL', 'FullBackup.bak'),
+    (2, 4, 'DIFFERENTIAL',
+     'DifferentialBackup.bak'),
+    (3, 5, 'LOG', 'LogBackup1.trn'),
+    (4, 6, 'LOG', 'LogBackup2.trn');
+
+    -- Create the actual results table
+    CREATE TABLE #Actual
+    (
+        SequenceNumber INT,
+        BackupID INT,
+        BackupType VARCHAR(20),
+        BackupFile VARCHAR(255)
+    );
+
+    -- Act: execute the recovery procedure
+    INSERT INTO #Actual
+    EXEC dbo.SelectRecoverySequence
+        @DatabaseName = 'CapstoneDB',
+        @RecoveryTime = '2026-12-15T08:00:00';
+
+    -- Assert: compare expected and actual results
+    EXEC tSQLt.AssertEqualsTable
+        @Expected = '#Expected',
+        @Actual = '#Actual';
+END;
+GO
+
+--Execute the recovery sequence unit test
+USE CapstoneDB;
+GO
+
+EXEC tSQLt.Run
+    'BackupRecoveryTests.test Recovery Sequence';
+GO
 
