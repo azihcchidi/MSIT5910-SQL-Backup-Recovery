@@ -1,1 +1,10 @@
+USE CapstoneDB;
+GO
 
+DECLARE @Result INT;
+
+EXEC @Result = dbo.ValidateBackupType
+    @BackupType = 'FULL';
+
+SELECT @Result AS ValidationResult;
+GO
