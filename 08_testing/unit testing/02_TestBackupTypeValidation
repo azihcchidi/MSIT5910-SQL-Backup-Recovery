@@ -1,0 +1,19 @@
+--Manually test a valid backup type
+USE CapstoneDB;
+GO
+
+DECLARE @Result INT;
+
+EXEC @Result = dbo.ValidateBackupType
+    @BackupType = 'FULL';
+
+SELECT @Result AS ValidationResult;
+GO
+
+--Manually test an invalid backup type (this should give error msg)
+USE CapstoneDB;
+GO
+
+EXEC dbo.ValidateBackupType
+    @BackupType = 'INVALID';
+GO

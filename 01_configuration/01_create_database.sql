@@ -1,0 +1,21 @@
+USE master;
+GO
+
+CREATE DATABASE CapstoneDB;
+GO
+
+ALTER DATABASE CapstoneDB
+SET RECOVERY FULL;
+GO
+
+USE CapstoneDB;
+GO
+
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY IDENTITY(1,1),
+    FullName VARCHAR(100) NOT NULL,
+    Email VARCHAR(100),
+    City VARCHAR(50),
+    CreatedAt DATETIME2 DEFAULT SYSDATETIME()
+);
+GO
