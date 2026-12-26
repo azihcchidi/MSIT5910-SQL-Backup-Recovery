@@ -157,4 +157,4 @@ Master of Science in Information Technology
 
 University of the People
 
-MSIT 5910 – Capstone Project
+MSIT 5910 – Capstone Project 2026
